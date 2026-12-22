@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi abuela</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(180deg, #fdf6ec 0%, #fbeedd 100%);
+    color: #4a2c1a;
+    min-height: 100vh;
+    padding: 32px 20px 64px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+  .heart { font-size: 44px; margin-bottom: 8px; }
+  h1 { font-size: 40px; margin-bottom: 12px; color: #8a3324; }
+  .intro { font-size: 20px; line-height: 1.6; margin-bottom: 36px; }
+  h2 { font-size: 28px; margin: 40px 0 18px; color: #8a3324; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .photo-grid figure {
+    background: #fff; padding: 10px 10px 14px; border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(74,44,26,.15); transform: rotate(-1deg);
+  }
+  .photo-grid figure:nth-child(even) { transform: rotate(1.2deg); }
+  .photo-grid img { width: 100%; border-radius: 4px; display: block; }
+  .photo-grid figcaption { font-size: 16px; margin-top: 10px; font-style: italic; }
+  .letter {
+    background: #fffdf7; border: 1px solid #ecd9bd; border-radius: 12px;
+    padding: 28px 24px; margin: 18px 0; text-align: left;
+    font-size: 19px; line-height: 1.75;
+    box-shadow: 0 4px 14px rgba(74,44,26,.10);
+  }
+  .letter .sign { text-align: right; font-style: italic; margin-top: 16px; }
+  .soon { font-size: 19px; font-style: italic; color: #9a6b4f; padding: 24px 0; }
+  footer { margin-top: 56px; font-size: 17px; color: #9a6b4f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="heart">❤️</div>
+  <h1>Para mi abuela</h1>
+  <p class="intro">Si estás leyendo esto es porque abriste la caja de bombones
+  y encontraste la sorpresa. Esta página es para ti, para que la abras
+  cuando quieras y te acuerdes de lo mucho que te quiero.</p>
+
+  <h2>Nuestras fotos</h2>
+  <div class="photo-grid" id="fotos">
+    <!-- Aquí van las fotos: <figure><img src="fotos/foto1.jpg" alt=""><figcaption>Texto</figcaption></figure> -->
+    <p class="soon">Las fotos llegan muy pronto…</p>
+  </div>
+
+  <h2>Cartas para ti</h2>
+  <div id="cartas">
+    <!-- Aquí van las cartas: <div class="letter"><p>Texto…</p><p class="sign">— Giovaa</p></div> -->
+    <p class="soon">Las cartas llegan muy pronto…</p>
+  </div>
+
+  <footer>Hecho con cariño, para la mejor abuela del mundo 🎄</footer>
+</div>
+</body>
+</html>
