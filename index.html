@@ -3,61 +3,591 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi abuela</title>
+<title>Para mi abuela ❤️</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
-    background: linear-gradient(180deg, #fdf6ec 0%, #fbeedd 100%);
-    color: #4a2c1a;
-    min-height: 100vh;
-    padding: 32px 20px 64px;
+    background: linear-gradient(180deg, #fdf6ec 0%, #fbeedd 60%, #f7e3c8 100%);
+    color: #4a2c1a; min-height: 100vh; padding: 28px 18px 70px;
   }
   .wrap { max-width: 640px; margin: 0 auto; text-align: center; }
-  .heart { font-size: 44px; margin-bottom: 8px; }
-  h1 { font-size: 40px; margin-bottom: 12px; color: #8a3324; }
-  .intro { font-size: 20px; line-height: 1.6; margin-bottom: 36px; }
-  h2 { font-size: 28px; margin: 40px 0 18px; color: #8a3324; }
+  .heart { font-size: 48px; animation: latido 1.6s ease-in-out infinite; }
+  @keyframes latido { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+  h1 { font-size: 42px; margin: 6px 0 10px; color: #8a3324; }
+  .saludo { font-size: 21px; line-height: 1.55; margin-bottom: 8px; }
+  .racha { font-size: 17px; color: #9a6b4f; font-style: italic; margin-bottom: 26px; }
+  h2 { font-size: 30px; margin: 44px 0 8px; color: #8a3324; }
+  .sub { font-size: 18px; color: #7a5238; line-height: 1.5; margin-bottom: 18px; }
+  .card {
+    background: #fffdf7; border: 1px solid #ecd9bd; border-radius: 18px;
+    padding: 26px 22px; margin: 16px 0;
+    box-shadow: 0 6px 18px rgba(74,44,26,.12);
+  }
+  .frase { font-size: 25px; line-height: 1.55; font-style: italic; }
+  .frase-num { font-size: 16px; color: #9a6b4f; margin-top: 14px; }
+  button.grande {
+    font-family: inherit; font-size: 22px; font-weight: bold;
+    background: #b23a2a; color: #fff; border: none; border-radius: 999px;
+    padding: 18px 30px; margin: 14px 0 4px; cursor: pointer; width: 100%;
+    box-shadow: 0 6px 16px rgba(178,58,42,.35);
+  }
+  button.grande:active { transform: scale(.97); }
+  button.grande:disabled { background: #cbb49c; box-shadow: none; }
+  .barra { background: #f0ddc2; border-radius: 999px; height: 22px; overflow: hidden; margin: 16px 0 8px; }
+  .barra > div { background: linear-gradient(90deg,#d98a4b,#b23a2a); height: 100%; width: 0%; transition: width .6s; border-radius: 999px; }
+  .progreso { font-size: 18px; color: #7a5238; }
+  .coleccion { text-align: left; margin-top: 18px; }
+  .coleccion p {
+    background: #fdf3e2; border-left: 5px solid #d98a4b; border-radius: 8px;
+    padding: 12px 16px; margin: 10px 0; font-size: 18px; line-height: 1.5;
+  }
+  .coleccion p b { color: #b23a2a; }
+  details.coleccion-box { margin-top: 14px; }
+  details.coleccion-box summary { font-size: 20px; cursor: pointer; color: #8a3324; padding: 10px; }
+  /* Calendario */
+  .cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+  .dia {
+    background: #fff; border: 2px solid #ecd9bd; border-radius: 14px;
+    padding: 14px 4px; font-size: 15px; cursor: pointer; min-height: 84px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .dia .ico { font-size: 30px; }
+  .dia.bloqueado { opacity: .55; background: #f6ead6; }
+  .dia.hoy { border-color: #b23a2a; box-shadow: 0 0 0 3px rgba(178,58,42,.25); }
+  .dia.abierto { background: #fdf3e2; }
+  /* Cartas */
+  .sobre {
+    background: linear-gradient(135deg,#fff8ec,#fbeedd); border: 2px solid #e5c99b;
+    border-radius: 16px; padding: 22px; margin: 14px 0; cursor: pointer; text-align: left;
+  }
+  .sobre .titulo { font-size: 23px; color: #8a3324; }
+  .sobre .toca { font-size: 16px; color: #9a6b4f; font-style: italic; margin-top: 4px; }
+  .carta-texto { display: none; font-size: 20px; line-height: 1.75; margin-top: 16px; }
+  .sobre.abierto .carta-texto { display: block; }
+  .sobre.abierto .toca { display: none; }
+  .firma { text-align: right; font-style: italic; margin-top: 14px; }
+  /* Fotos */
   .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
-  .photo-grid figure {
-    background: #fff; padding: 10px 10px 14px; border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(74,44,26,.15); transform: rotate(-1deg);
+  .photo-grid figure { background:#fff; padding:10px 10px 14px; border-radius:8px; box-shadow:0 4px 14px rgba(74,44,26,.15); transform:rotate(-1deg); }
+  .photo-grid figure:nth-child(even){ transform:rotate(1.2deg); }
+  .photo-grid img { width:100%; border-radius:4px; display:block; }
+  .photo-grid figcaption { font-size:16px; margin-top:10px; font-style:italic; }
+  .soon { font-size:19px; font-style:italic; color:#9a6b4f; padding:24px 0; }
+  /* Juegos */
+  .juego-btn {
+    font-family: inherit; font-size: 21px; width: 100%; text-align: left;
+    background: #fff; border: 2px solid #ecd9bd; border-radius: 16px;
+    padding: 18px 20px; margin: 10px 0; cursor: pointer; color: #4a2c1a;
   }
-  .photo-grid figure:nth-child(even) { transform: rotate(1.2deg); }
-  .photo-grid img { width: 100%; border-radius: 4px; display: block; }
-  .photo-grid figcaption { font-size: 16px; margin-top: 10px; font-style: italic; }
-  .letter {
-    background: #fffdf7; border: 1px solid #ecd9bd; border-radius: 12px;
-    padding: 28px 24px; margin: 18px 0; text-align: left;
-    font-size: 19px; line-height: 1.75;
-    box-shadow: 0 4px 14px rgba(74,44,26,.10);
+  .juego-btn:active { transform: scale(.98); }
+  .panel { display: none; }
+  .panel.activo { display: block; }
+  .memoria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .carta-juego {
+    font-size: 38px; background: #b23a2a; color: #fff; border: none;
+    border-radius: 14px; padding: 18px 0; cursor: pointer; min-height: 78px;
   }
-  .letter .sign { text-align: right; font-style: italic; margin-top: 16px; }
-  .soon { font-size: 19px; font-style: italic; color: #9a6b4f; padding: 24px 0; }
-  footer { margin-top: 56px; font-size: 17px; color: #9a6b4f; }
+  .carta-juego.volteada { background: #fff3df; }
+  .carta-juego.hecha { background: #dceccb; opacity: .75; }
+  .opcion {
+    font-family: inherit; font-size: 20px; width: 100%; background: #fdf3e2;
+    border: 2px solid #e5c99b; border-radius: 14px; padding: 15px; margin: 8px 0; cursor: pointer; color:#4a2c1a;
+  }
+  .opcion.bien { background: #dceccb; border-color: #7ba05b; }
+  .opcion.mal { background: #f6d5cf; border-color: #b23a2a; }
+  .mensaje { font-size: 21px; line-height: 1.5; margin: 14px 0; min-height: 32px; }
+  .palabra { font-size: 36px; letter-spacing: 6px; margin: 14px 0; font-weight: bold; }
+  .letras { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+  .letra {
+    font-family: inherit; font-size: 21px; width: 46px; height: 52px;
+    background: #fff; border: 2px solid #e5c99b; border-radius: 10px; cursor: pointer; color:#4a2c1a;
+  }
+  .letra:disabled { opacity: .35; }
+  .bombones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+  .bombon { font-size: 36px; background:#fdf3e2; border:2px solid #e5c99b; border-radius:14px; padding:14px 0; cursor:pointer; }
+  footer { margin-top: 60px; font-size: 18px; color: #9a6b4f; line-height: 1.6; }
+  .confeti { position: fixed; top: -10px; font-size: 26px; pointer-events: none; animation: caer 2.6s linear forwards; z-index: 99; }
+  @keyframes caer { to { transform: translateY(105vh) rotate(320deg); opacity: .2; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="heart">❤️</div>
   <h1>Para mi abuela</h1>
-  <p class="intro">Si estás leyendo esto es porque abriste la caja de bombones
-  y encontraste la sorpresa. Esta página es para ti, para que la abras
-  cuando quieras y te acuerdes de lo mucho que te quiero.</p>
+  <p class="saludo" id="saludo">Si estás leyendo esto es porque abriste la caja de bombones y encontraste la sorpresa.</p>
+  <p class="racha" id="racha"></p>
 
-  <h2>Nuestras fotos</h2>
+  <!-- BOMBONES -->
+  <h2>🍫 Un bombón, una frase</h2>
+  <p class="sub">Tu caja tiene <b>42 bombones</b> y cada uno esconde una frase para ti.
+  Cada vez que te comas uno, pulsa el botón y desbloquea la suya. Sin prisas, que duren mucho.</p>
+  <div class="card">
+    <p class="frase" id="frase-actual">¿Te has comido ya el primer bombón? Pulsa el botón…</p>
+    <p class="frase-num" id="frase-num"></p>
+    <div class="barra"><div id="barra-relleno"></div></div>
+    <p class="progreso" id="progreso"></p>
+    <button class="grande" id="btn-bombon">🍫 Me he comido un bombón</button>
+    <details class="coleccion-box">
+      <summary>💌 Mis frases desbloqueadas</summary>
+      <div class="coleccion" id="coleccion"></div>
+    </details>
+  </div>
+
+  <!-- FRASE DEL DIA -->
+  <h2>☀️ Tu frase de hoy</h2>
+  <p class="sub">Cada día que entres te espera una frase nueva.</p>
+  <div class="card">
+    <p class="frase" id="frase-dia"></p>
+  </div>
+
+  <!-- CALENDARIO -->
+  <h2>🎄 Calendario de Navidad</h2>
+  <p class="sub">Del 24 de diciembre al 6 de enero, un regalito cada día. Toca el de hoy.</p>
+  <div class="cal" id="calendario"></div>
+  <div class="card" id="cal-detalle" style="display:none">
+    <p class="frase" id="cal-texto"></p>
+  </div>
+
+  <!-- CARTAS -->
+  <h2>💌 Cartas para ti</h2>
+  <p class="sub">Toca un sobre para abrirlo. Puedes leerlas cuando quieras, las veces que quieras.</p>
+  <div id="cartas"></div>
+
+  <!-- FOTOS -->
+  <h2>📸 Nuestras fotos</h2>
   <div class="photo-grid" id="fotos">
-    <!-- Aquí van las fotos: <figure><img src="fotos/foto1.jpg" alt=""><figcaption>Texto</figcaption></figure> -->
-    <p class="soon">Las fotos llegan muy pronto…</p>
+    <!-- FOTOS: aquí van las fotos cuando Giovaa las pase -->
+    <p class="soon">Las fotos llegan muy pronto… y esta página se actualiza sola, sin hacer nada. Vuelve a entrar y aparecerán. ❤️</p>
   </div>
 
-  <h2>Cartas para ti</h2>
-  <div id="cartas">
-    <!-- Aquí van las cartas: <div class="letter"><p>Texto…</p><p class="sign">— Giovaa</p></div> -->
-    <p class="soon">Las cartas llegan muy pronto…</p>
+  <!-- JUEGOS -->
+  <h2>🎲 A jugar un ratito</h2>
+  <p class="sub">Cuatro juegos para entretenerte cuando te apetezca. Sin prisa y sin perder nunca.</p>
+
+  <button class="juego-btn" onclick="abrirJuego('memoria')">🃏 <b>Memoria</b> — encuentra las parejas</button>
+  <div class="card panel" id="panel-memoria">
+    <p class="mensaje" id="memoria-msg">Toca dos cartas y busca las parejas.</p>
+    <div class="memoria" id="memoria-tablero"></div>
+    <button class="grande" onclick="iniciarMemoria()">🔄 Otra partida</button>
   </div>
 
-  <footer>Hecho con cariño, para la mejor abuela del mundo 🎄</footer>
+  <button class="juego-btn" onclick="abrirJuego('palabra')">🔤 <b>Adivina la palabra</b> — con pista</button>
+  <div class="card panel" id="panel-palabra">
+    <p class="mensaje" id="palabra-pista"></p>
+    <p class="palabra" id="palabra-vista"></p>
+    <div class="letras" id="palabra-letras"></div>
+    <p class="mensaje" id="palabra-msg"></p>
+    <button class="grande" onclick="iniciarPalabra()">🔄 Otra palabra</button>
+  </div>
+
+  <button class="juego-btn" onclick="abrirJuego('refranes')">📜 <b>Completa el refrán</b></button>
+  <div class="card panel" id="panel-refranes">
+    <p class="mensaje" id="refran-pregunta"></p>
+    <div id="refran-opciones"></div>
+    <p class="mensaje" id="refran-msg"></p>
+    <button class="grande" onclick="iniciarRefran()">➡️ Otro refrán</button>
+  </div>
+
+  <button class="juego-btn" onclick="abrirJuego('bombon')">🍫 <b>Encuentra el bombón dorado</b></button>
+  <div class="card panel" id="panel-bombon">
+    <p class="mensaje" id="bombon-msg">Hay un bombón dorado escondido. ¿Dónde estará?</p>
+    <div class="bombones" id="bombon-tablero"></div>
+    <button class="grande" onclick="iniciarBombon()">🔄 Esconderlo otra vez</button>
+  </div>
+
+  <footer>
+    Hecho con cariño, para la mejor abuela del mundo 🎄<br>
+    Vuelve cuando quieras: siempre habrá algo esperándote.
+  </footer>
 </div>
+
+<script>
+// ---------- Utilidades ----------
+function hoy() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function confeti() {
+  const emojis = ['❤️','🍫','⭐','🎄','💌','🌸'];
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span');
+    s.className = 'confeti';
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDelay = (Math.random()*0.7) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+}
+
+// ---------- Saludo y racha ----------
+(function() {
+  const h = new Date().getHours();
+  const saludo = h < 7 ? 'Buenas noches, abuela 🌙' : h < 13 ? 'Buenos días, abuela ☀️' : h < 21 ? 'Buenas tardes, abuela 🌸' : 'Buenas noches, abuela 🌙';
+  document.getElementById('saludo').innerHTML = saludo + '<br>Esta página es para ti, para que la abras cuando quieras y te acuerdes de lo mucho que te quiero.';
+  let visitas = [];
+  try { visitas = JSON.parse(localStorage.getItem('abuela-visitas') || '[]'); } catch(e) {}
+  if (!visitas.includes(hoy())) { visitas.push(hoy()); localStorage.setItem('abuela-visitas', JSON.stringify(visitas)); }
+  document.getElementById('racha').textContent = visitas.length === 1
+    ? 'Es tu primera visita. Qué ilusión. ❤️'
+    : 'Ya has venido ' + visitas.length + ' días a verme por aquí. ❤️';
+})();
+
+// ---------- 42 frases, una por bombón ----------
+const FRASES = [
+  'Este primer bombón es por abrir la caja… y por todo lo que viene dentro de ella: mi cariño.',
+  'Dicen que el chocolate endulza la vida. Tú ya la endulzabas sin chocolate.',
+  'Si cada bombón fuera un abrazo, hoy te debo 42. Los voy pagando poco a poco.',
+  'Abuela: la única persona capaz de arreglar un mal día con solo decir «ven, come algo».',
+  'Este bombón sabe a domingo en tu casa.',
+  'Gracias por cada comida que me has hecho sin que te la pidiera.',
+  'Tu casa es el sitio donde siempre huele bien y siempre hay sitio para uno más.',
+  'Si la paciencia tuviera nombre, se llamaría como tú.',
+  'Este es por todas las historias que me has contado. Algún día las contaré yo.',
+  'Nadie hace las cosas como tú. Ni las croquetas, ni los abrazos.',
+  'Bombón número 10: ya llevas diez sonrisas mías guardadas.',
+  'Cuando era pequeño pensaba que las abuelas eran mágicas. De mayor he confirmado que sí.',
+  'Este bombón es para que te acuerdes de que pienso en ti más de lo que te digo.',
+  'Tu risa es de mis sonidos favoritos del mundo.',
+  'Gracias por preocuparte siempre, incluso cuando te digo que estoy bien.',
+  'Este sabe a Navidad, a familia y a estar todos juntos.',
+  'Si pudiera, te regalaría tiempo. Como no puedo, te regalo bombones y visitas.',
+  'Eres la raíz de esta familia, abuela. Todo lo bueno viene de ti.',
+  'Este bombón lleva un «te quiero» escondido. Bueno, ya no está escondido.',
+  'Mitad de caja casi… y mi cariño ni se ha empezado a gastar.',
+  'Bombón 21: justo la mitad. Como tú en mi vida: en el centro de todo.',
+  'Gracias por enseñarme que lo importante no se compra: se cocina, se abraza y se comparte.',
+  'Este es por las veces que me has defendido sin saber ni de qué.',
+  'Tu «¿has comido?» vale más que mil «te quiero». Aunque también te quiero.',
+  'Si los bombones engordan, que sea de felicidad.',
+  'Este bombón es un recordatorio: llámame cuando quieras, para lo que sea.',
+  'Abuela, contigo aprendí que querer bien es querer despacio y siempre.',
+  'Este sabe a las tardes de antes, cuando no había prisa para nada.',
+  'Gracias por guardarme siempre un hueco en tu mesa y en tu vida.',
+  'Bombón 30: treinta razones ya, y me quedan miles.',
+  'Eres mi persona favorita para contarle las cosas buenas. Y las malas también.',
+  'Este bombón es por tu fuerza. Has podido con todo, siempre.',
+  'Si algún día estoy lejos, esta página seguirá aquí, como yo.',
+  'Tu cariño es de esos que no se acaban nunca, como esta caja debería ser.',
+  'Este es por hacerme sentir en casa estemos donde estemos.',
+  'Quedan pocos bombones, pero frases para ti tengo infinitas.',
+  'Gracias por ser mi abuela. No cambiaría eso por nada del mundo.',
+  'Este bombón lleva dentro un plan: vernos pronto y comer algo rico juntos.',
+  'Abuela, eres un tesoro. Y los tesoros se cuidan.',
+  'Bombón 40: casi al final de la caja, nunca al final de mi cariño.',
+  'El penúltimo… guárdate el último para un día especial. O cómetelo hoy, que hoy ya es especial porque estás tú.',
+  'Último bombón. La caja se acaba, pero esto no: vuelve a esta página cuando quieras, que yo siempre estaré aquí. Te quiero, abuela. ❤️'
+];
+let comidos = 0;
+try { comidos = parseInt(localStorage.getItem('abuela-bombones') || '0', 10) || 0; } catch(e) {}
+function pintarBombones(nueva) {
+  const fraseEl = document.getElementById('frase-actual');
+  const numEl = document.getElementById('frase-num');
+  const btn = document.getElementById('btn-bombon');
+  if (comidos === 0) {
+    fraseEl.textContent = '¿Te has comido ya el primer bombón? Pulsa el botón…';
+    numEl.textContent = '';
+  } else {
+    fraseEl.textContent = '«' + FRASES[comidos - 1] + '»';
+    numEl.textContent = 'Frase del bombón número ' + comidos + ' de 42 🍫';
+  }
+  document.getElementById('barra-relleno').style.width = (comidos / 42 * 100) + '%';
+  document.getElementById('progreso').textContent = comidos >= 42
+    ? '¡Caja terminada! 42 bombones y 42 frases. 🎉'
+    : 'Llevas ' + comidos + ' de 42 bombones. Te quedan ' + (42 - comidos) + ' frases por descubrir.';
+  if (comidos >= 42) { btn.disabled = true; btn.textContent = '🍫 Caja terminada, abuela'; }
+  const col = document.getElementById('coleccion');
+  col.innerHTML = comidos === 0
+    ? '<p>Aún no has desbloqueado ninguna. ¡A por el primer bombón!</p>'
+    : FRASES.slice(0, comidos).map((f, i) => '<p><b>' + (i+1) + '.</b> ' + f + '</p>').join('');
+  if (nueva) confeti();
+}
+document.getElementById('btn-bombon').addEventListener('click', function() {
+  if (comidos >= 42) return;
+  comidos++;
+  localStorage.setItem('abuela-bombones', String(comidos));
+  pintarBombones(true);
+});
+pintarBombones(false);
+
+// ---------- Frase del día ----------
+const FRASES_DIA = [
+  'Hoy es un buen día para sonreír sin motivo. Empieza tú, que se te da bien.',
+  'Que hoy te pase algo bonito, aunque sea pequeñito.',
+  'Abuela, hoy también eres la mejor. Por si se te olvidaba.',
+  'Un día más para quererte. Y van… todos.',
+  'Hoy toca cuidarte tú un poquito. Te lo has ganado.',
+  'Que el café te sepa rico y el día te trate bien.',
+  'Si hoy ves una mariposa, es que alguien piensa en ti. Soy yo.',
+  'Hoy es perfecto para llamar a quien quieras y charlar un rato.',
+  'Tu sonrisa arregla días enteros. Úsala hoy también.',
+  'Que hoy no te falte de nada: ni salud, ni cariño, ni un dulce.',
+  'Hoy, como ayer y como mañana: te quiero.',
+  'Pase lo que pase hoy, recuerda que tienes un nieto que te adora.',
+  'Hoy es un día estupendo para no hacer nada y disfrutarlo.',
+  'Que la vida te devuelva hoy un poquito de todo lo que das.',
+  'Abuela, eres de esas personas que hacen el mundo más bonito.',
+  'Hoy también hay una frase para ti. Y mañana otra. Y así siempre.',
+  'Que tengas un día tranquilo, de esos que te gustan.',
+  'Si hoy te cansas, descansa. Yo te mando fuerzas desde aquí.',
+  'Hoy brilla el sol un poco más porque estás tú.',
+  'Gracias por existir, abuela. Hoy y todos los días.',
+  'Que hoy te rías al menos tres veces. Es la tarea del día.',
+  'Un abrazo fuerte para hoy, de los que duran.',
+  'Hoy es buen día para recordar cosas bonitas. Tienes muchas.',
+  'Que no se te olvide: eres muy querida.',
+  'Hoy, mañana y siempre: mi abuela, la mejor.',
+  'Que el día te traiga una buena noticia.',
+  'Si hoy llueve, que sea solo fuera. Dentro, calorcito.',
+  'Abuela, tu cariño es mi sitio favorito.',
+  'Hoy toca ser feliz un rato. Empieza ahora.',
+  'Que tengas un día tan bonito como tú haces los de los demás.',
+  'Esta frase es de hoy, pero el cariño es de siempre.'
+];
+(function() {
+  const ahora = new Date();
+  const inicio = new Date(ahora.getFullYear(), 0, 0);
+  const dia = Math.floor((ahora - inicio) / 86400000);
+  document.getElementById('frase-dia').textContent = '«' + FRASES_DIA[dia % FRASES_DIA.length] + '»';
+})();
+
+// ---------- Calendario 24 dic - 6 ene ----------
+const CALENDARIO = [
+  ['2026-12-24','🎄','Nochebuena','¡Feliz Nochebuena, abuela! Hoy la caja se abre y empieza la magia. Te quiero.'],
+  ['2026-12-25','🎅','Navidad','¡Feliz Navidad! Papá Noel te ha traído bombones… y un nieto que te adora.'],
+  ['2026-12-26','⭐','26 dic','Hoy toca descansar y comer sobras ricas. Y un bombón, que para eso están.'],
+  ['2026-12-27','🕯️','27 dic','Una velita encendida por todos los que queremos y ya no están. Siempre con nosotros.'],
+  ['2026-12-28','😄','28 dic','Día de los Inocentes: hoy no te creas nada… excepto que te quiero, eso es verdad.'],
+  ['2026-12-29','🍫','29 dic','Reto de hoy: cómete un bombón despacito, saboreándolo. Te lo mereces.'],
+  ['2026-12-30','💌','30 dic','Hoy abre una de las cartas de abajo, la que más te apetezca.'],
+  ['2026-12-31','🥂','Fin de año','¡Feliz fin de año, abuela! Brindo por ti y por muchos años más juntos.'],
+  ['2027-01-01','🎆','Año Nuevo','¡Feliz Año Nuevo! Que este año te traiga salud y muchas alegrías.'],
+  ['2027-01-02','🎲','2 ene','Hoy toca jugar un ratito a los juegos de abajo. A ver si ganas.'],
+  ['2027-01-03','🌸','3 ene','Un día tranquilo para ti, abuela. Sin prisas, como te gusta.'],
+  ['2027-01-04','👑','4 ene','Ya vienen los Reyes… ¿has sido buena este año? Tú siempre.'],
+  ['2027-01-05','🐪','5 ene','Noche de Reyes: deja los zapatos preparados y un vasito de agua para los camellos.'],
+  ['2027-01-06','👑','Reyes','¡Feliz día de Reyes! Que te traigan todo lo bueno que mereces, que es muchísimo.']
+];
+(function() {
+  const cont = document.getElementById('calendario');
+  const hoyStr = hoy();
+  CALENDARIO.forEach(function(item) {
+    const fecha = item[0], ico = item[1], nombre = item[2], texto = item[3];
+    const p = fecha.split('-');
+    const fechaStr = p[0] + '-' + parseInt(p[1],10) + '-' + parseInt(p[2],10);
+    const desbloqueado = hoyStr >= fechaStr || new Date() >= new Date(fecha + 'T00:00:00');
+    const esHoy = hoyStr === fechaStr;
+    const div = document.createElement('div');
+    div.className = 'dia' + (desbloqueado ? '' : ' bloqueado') + (esHoy ? ' hoy' : '');
+    div.innerHTML = '<span class="ico">' + (desbloqueado ? ico : '🔒') + '</span><span>' + nombre + '</span>';
+    div.onclick = function() {
+      const det = document.getElementById('cal-detalle');
+      det.style.display = 'block';
+      document.getElementById('cal-texto').textContent = desbloqueado
+        ? texto
+        : 'Todavía no, abuela… Este regalito se abre el ' + nombre + '. Vuelve ese día. 🔒';
+      if (desbloqueado) { div.classList.add('abierto'); confeti(); }
+      det.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    cont.appendChild(div);
+  });
+})();
+
+// ---------- Cartas ----------
+const CARTAS = [
+  ['🎄 Carta de Navidad',
+   'Querida abuela:\n\nEsta Navidad quería regalarte algo más que bombones. Quería regalarte un sitio al que puedas venir cuando quieras, a cualquier hora, y encontrarme un poquito.\n\nAquí tienes frases, cartas y juegos, pero sobre todo tienes esto: mi cariño, guardado para que no se gaste nunca.\n\nFeliz Navidad, abuela. Te quiero muchísimo.'],
+  ['🙏 Carta de gracias',
+   'Abuela:\n\nGracias. Por las comidas, por los consejos, por preocuparte siempre, por estar en todo momento importante de mi vida.\n\nA veces no te lo digo lo suficiente, así que te lo dejo escrito aquí, para que lo leas cuando quieras: gracias por ser como eres.\n\nTodo lo bueno que tengo, en parte, viene de ti.'],
+  ['🌧️ Para un día triste',
+   'Hola, abuela:\n\nSi estás leyendo esta carta, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nQuiero que sepas que no estás sola. Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y tienes un nieto que te quiere con locura y que está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
+  ['☀️ Para un día bonito',
+   '¡Hola, abuela!\n\nSi hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría es contagiosa y me encanta verte así.\n\nGuarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así, que verte feliz es de mis cosas favoritas.'],
+  ['🏠 Carta de los recuerdos',
+   'Abuela:\n\nA veces pienso en todos los recuerdos que tengo contigo y se me llena el corazón. Tu casa, tus comidas, tus historias, tu manera de cuidarnos a todos.\n\nEsos recuerdos son un tesoro que voy a guardar toda la vida. Y todavía nos quedan muchos por crear.\n\nGracias por cada uno de ellos.'],
+  ['❤️ La carta más importante',
+   'Abuela:\n\nEsta es la carta más corta y la más importante de todas.\n\nTe quiero. Hoy, mañana y siempre.\n\nNada más. Y nada menos.']
+];
+(function() {
+  const cont = document.getElementById('cartas');
+  CARTAS.forEach(function(c) {
+    const div = document.createElement('div');
+    div.className = 'sobre';
+    div.innerHTML = '<div class="titulo">' + c[0] + '</div><div class="toca">Tócame para abrirme ✉️</div>' +
+      '<div class="carta-texto">' + c[1].split('\n\n').map(p => '<p style="margin-bottom:14px">' + p + '</p>').join('') +
+      '<p class="firma">— Tu nieto, Giovaa ❤️</p></div>';
+    div.onclick = function() { div.classList.toggle('abierto'); };
+    cont.appendChild(div);
+  });
+})();
+
+// ---------- Juegos ----------
+function abrirJuego(nombre) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
+  document.getElementById('panel-' + nombre).classList.add('activo');
+  if (nombre === 'memoria' && !memoriaIniciada) iniciarMemoria();
+  if (nombre === 'palabra' && !palabraIniciada) iniciarPalabra();
+  if (nombre === 'refranes' && !refranIniciado) iniciarRefran();
+  if (nombre === 'bombon' && !bombonIniciado) iniciarBombon();
+}
+function mezclar(a) { for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+// Memoria
+let memoriaIniciada = false, memPrimera = null, memBloqueo = false, memParejas = 0;
+function iniciarMemoria() {
+  memoriaIniciada = true; memPrimera = null; memBloqueo = false; memParejas = 0;
+  const emojis = ['🍫','🌸','⭐','🍓','🎄','☕','🍰','❤️'];
+  const cartas = mezclar(emojis.concat(emojis));
+  const tablero = document.getElementById('memoria-tablero');
+  tablero.innerHTML = '';
+  document.getElementById('memoria-msg').textContent = 'Toca dos cartas y busca las parejas.';
+  cartas.forEach(function(e) {
+    const b = document.createElement('button');
+    b.className = 'carta-juego'; b.textContent = '❓'; b.dataset.emoji = e;
+    b.onclick = function() {
+      if (memBloqueo || b.classList.contains('volteada')) return;
+      b.textContent = e; b.classList.add('volteada');
+      if (!memPrimera) { memPrimera = b; return; }
+      if (memPrimera.dataset.emoji === e) {
+        memPrimera.classList.add('hecha'); b.classList.add('hecha');
+        memPrimera = null; memParejas++;
+        document.getElementById('memoria-msg').textContent = memParejas === 8
+          ? '🎉 ¡Todas las parejas! Qué memoria, abuela.'
+          : '¡Pareja! Llevas ' + memParejas + ' de 8. 👏';
+        if (memParejas === 8) confeti();
+      } else {
+        memBloqueo = true;
+        const primera = memPrimera; memPrimera = null;
+        setTimeout(function() {
+          primera.textContent = '❓'; primera.classList.remove('volteada');
+          b.textContent = '❓'; b.classList.remove('volteada');
+          memBloqueo = false;
+        }, 900);
+      }
+    };
+    tablero.appendChild(b);
+  });
+}
+
+// Adivina la palabra
+const PALABRAS = [
+  ['BOMBON','Lo que hay dentro de tu caja, 42 nada menos'],
+  ['ABUELA','La mejor persona del mundo, tú'],
+  ['NAVIDAD','La época de esta caja de bombones'],
+  ['CHOCOLATE','Dulce, marrón y riquísimo'],
+  ['FAMILIA','Lo más importante, y tú eres el centro'],
+  ['CARIÑO','Lo que siento por ti, a montones'],
+  ['CROQUETAS','Las tuyas son las mejores, sin discusión'],
+  ['REYES','Vienen el 6 de enero en camello'],
+  ['DOMINGO','Día de comida rica en tu casa'],
+  ['ABRAZO','Lo que te mando con cada frase'],
+  ['GALICIA','Nuestra tierra, verde y bonita'],
+  ['ESTRELLA','Brilla en el cielo y en el árbol']
+];
+let palabraIniciada = false, palabraActual = '', palabraVista = [], palabraFallos = 0, ultimaPalabra = -1;
+function iniciarPalabra() {
+  palabraIniciada = true; palabraFallos = 0;
+  let i; do { i = Math.floor(Math.random()*PALABRAS.length); } while (i === ultimaPalabra);
+  ultimaPalabra = i;
+  palabraActual = PALABRAS[i][0];
+  palabraVista = palabraActual.split('').map(() => '_');
+  document.getElementById('palabra-pista').textContent = 'Pista: ' + PALABRAS[i][1];
+  document.getElementById('palabra-msg').textContent = '';
+  pintarPalabra();
+  const cont = document.getElementById('palabra-letras');
+  cont.innerHTML = '';
+  'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(function(letra) {
+    const b = document.createElement('button');
+    b.className = 'letra'; b.textContent = letra;
+    b.onclick = function() {
+      b.disabled = true;
+      let acierto = false;
+      palabraActual.split('').forEach(function(l, idx) {
+        if (l === letra) { palabraVista[idx] = letra; acierto = true; }
+      });
+      if (!acierto) {
+        palabraFallos++;
+        document.getElementById('palabra-msg').textContent = palabraFallos >= 6
+          ? 'Era «' + palabraActual + '». No pasa nada, ¡otra palabra!'
+          : 'Esa no está… te quedan ' + (6 - palabraFallos) + ' intentos. Tú puedes.';
+        if (palabraFallos >= 6) { palabraVista = palabraActual.split(''); }
+      } else if (!palabraVista.includes('_')) {
+        document.getElementById('palabra-msg').textContent = '🎉 ¡Palabra adivinada, abuela! Muy bien.';
+        confeti();
+      }
+      pintarPalabra();
+    };
+    cont.appendChild(b);
+  });
+}
+function pintarPalabra() { document.getElementById('palabra-vista').textContent = palabraVista.join(' '); }
+
+// Refranes
+const REFRANES = [
+  ['Más vale pájaro en mano…', ['que ciento volando','que dos en el tejado','que un bombón'], 0],
+  ['A quien madruga…', ['le da sueño','Dios le ayuda','llega tarde'], 1],
+  ['En boca cerrada…', ['no entran moscas','entra chocolate','no se oye nada'], 0],
+  ['No hay mal…', ['que dure cien años','sin bombón','que no se cure'], 0],
+  ['Al mal tiempo…', ['paraguas grande','buena cara','a dormir'], 1],
+  ['Dime con quién andas…', ['y te diré quién eres','y te sigo','y vamos juntos'], 0],
+  ['Ojos que no ven…', ['corazón que no siente','se duermen','no lloran'], 0],
+  ['A caballo regalado…', ['no le mires el diente','dale las gracias','ponle nombre'], 0],
+  ['Perro ladrador…', ['poco mordedor','muy ruidoso','buen amigo'], 0],
+  ['La paciencia es…', ['la madre de la ciencia','muy aburrida','para los jóvenes'], 0]
+];
+let refranIniciado = false, ultimoRefran = -1;
+function iniciarRefran() {
+  refranIniciado = true;
+  let i; do { i = Math.floor(Math.random()*REFRANES.length); } while (i === ultimoRefran);
+  ultimoRefran = i;
+  const r = REFRANES[i];
+  document.getElementById('refran-pregunta').textContent = '«' + r[0] + '»';
+  document.getElementById('refran-msg').textContent = '';
+  const cont = document.getElementById('refran-opciones');
+  cont.innerHTML = '';
+  r[1].forEach(function(op, idx) {
+    const b = document.createElement('button');
+    b.className = 'opcion'; b.textContent = '…' + op;
+    b.onclick = function() {
+      if (idx === r[2]) {
+        b.classList.add('bien');
+        document.getElementById('refran-msg').textContent = '🎉 ¡Exacto, abuela! Los refranes te los sabes todos.';
+        confeti();
+      } else {
+        b.classList.add('mal');
+        document.getElementById('refran-msg').textContent = 'Casi… prueba con otra. 😉';
+      }
+    };
+    cont.appendChild(b);
+  });
+}
+
+// Bombón dorado
+let bombonIniciado = false, bombonEscondido = 0, bombonIntentos = 0;
+function iniciarBombon() {
+  bombonIniciado = true; bombonIntentos = 0;
+  bombonEscondido = Math.floor(Math.random()*15);
+  document.getElementById('bombon-msg').textContent = 'Hay un bombón dorado escondido. ¿Dónde estará?';
+  const tablero = document.getElementById('bombon-tablero');
+  tablero.innerHTML = '';
+  for (let i = 0; i < 15; i++) {
+    const b = document.createElement('button');
+    b.className = 'bombon'; b.textContent = '🍬';
+    b.onclick = function() {
+      if (b.disabled) return;
+      bombonIntentos++;
+      if (i === bombonEscondido) {
+        b.textContent = '🍫'; b.style.background = '#ffe9a8';
+        document.getElementById('bombon-msg').textContent = '🎉 ¡Lo encontraste en ' + bombonIntentos + (bombonIntentos === 1 ? ' intento' : ' intentos') + ', abuela!';
+        confeti();
+        tablero.querySelectorAll('button').forEach(x => x.disabled = true);
+      } else {
+        b.textContent = '·'; b.disabled = true; b.style.opacity = '.4';
+        const pista = i < bombonEscondido ? 'Está más adelante… ➡️' : 'Está más atrás… ⬅️';
+        document.getElementById('bombon-msg').textContent = 'Ahí no. ' + pista;
+      }
+    };
+    tablero.appendChild(b);
+  }
+}
+</script>
 </body>
 </html>
