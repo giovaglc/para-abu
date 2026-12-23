@@ -446,125 +446,17 @@ const CALENDARIO = [
 // ---------- Cartas ----------
 const CARTAS = [
   ['🎄 Carta de Navidad',
-   'Hola, abuela:
-
-Soy Papá Noel. Esta Navidad, además de la caja de bombones, te dejo esta página. Entra cuando quieras: hay frases, un calendario, cartas y juegos para entretenerte.
-
-Te has portado muy bien este año, como siempre. Sigue así.
-
-Feliz Navidad.'],
+   'Hola, abuela:\n\nSoy Papá Noel. Esta Navidad, además de la caja de bombones, te dejo esta página. Entra cuando quieras: hay frases, un calendario, cartas y juegos para entretenerte.\n\nTe has portado muy bien este año, como siempre. Sigue así.\n\nFeliz Navidad.'],
   ['🙏 Carta de gracias',
-   'Hola, abuela:
-
-Esta carta es de parte de alguien que me pidió que te diera las gracias. Por las comidas, por los consejos, por preocuparte siempre y por estar en todo momento importante.
-
-No siempre te lo dicen, así que queda escrito aquí: gracias por ser como eres.'],
+   'Hola, abuela:\n\nEsta carta es de parte de alguien que me pidió que te diera las gracias. Por las comidas, por los consejos, por preocuparte siempre y por estar en todo momento importante.\n\nNo siempre te lo dicen, así que queda escrito aquí: gracias por ser como eres.'],
   ['🌧️ Para un día triste',
-   'Hola, abuela:
-
-Si estás leyendo esto, igual hoy no es un buen día. No pasa nada, todos tenemos días así.
-
-Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y no estás sola, hay quien está a una llamada de distancia.
-
-Descansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
+   'Hola, abuela:\n\nSi estás leyendo esto, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nPiensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y no estás sola, hay quien está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
   ['☀️ Para un día bonito',
-   '¡Hola, abuela!
-
-Si hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría se contagia.
-
-Guarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así.'],
+   '¡Hola, abuela!\n\nSi hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría se contagia.\n\nGuarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así.'],
   ['🏠 Carta de los recuerdos',
-   'Hola, abuela:
-
-Hay quien guarda recuerdos contigo como un tesoro: tu casa, tus comidas, tus historias, tu manera de cuidar a todos.
-
-Esos recuerdos valen mucho. Y todavía quedan muchos por crear.
-
-Gracias por cada uno de ellos.'],
+   'Hola, abuela:\n\nHay quien guarda recuerdos contigo como un tesoro: tu casa, tus comidas, tus historias, tu manera de cuidar a todos.\n\nEsos recuerdos valen mucho. Y todavía quedan muchos por crear.\n\nGracias por cada uno de ellos.'],
   ['🎅 La última carta',
-   'Hola, abuela:
-
-Esta es la carta más corta de todas.
-
-Gracias por todo. Hoy, mañana y siempre.
-
-Nada más. Y nada menos.']
-];
-(function() {
-  const cont = document.getElementById('cartas');
-  CARTAS.forEach(function(c) {
-    const div = document.createElement('div');
-    div.className = 'sobre';
-    div.innerHTML = '<div class="titulo">' + c[0] + '</div><div class="toca">Tócame para abrirme ✉️</div>' +
-      '<div class="carta-texto">' + c[1].split('\n\n').map(p => '<p style="margin-bottom:14px">' + p + '</p>').join('') +
-      '<p class="firma">— Papá Noel 🎅</p></div>';
-    div.onclick = function() { div.classList.toggle('abierto'); };
-    cont.appendChild(div);
-  });
-})();
-
-// ---------- Juegos ----------
-function abrirJuego(nombre) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
-  document.getElementById('panel-' + nombre).classList.add('activo');
-  if (nombre === 'memoria' && !memoriaIniciada) iniciarMemoria();
-  if (nombre === 'palabra' && !palabraIniciada) iniciarPalabra();
-  if (nombre === 'refranes' && !refranIniciado) iniciarRefran();
-  if (nombre === 'bombon' && !bombonIniciado) iniciarBombon();
-}
-function mezclar(a) { for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
-
-// Memoria
-let memoriaIniciada = false, memPrimera = null, memBloqueo = false, memParejas = 0;
-function iniciarMemoria() {
-  memoriaIniciada = true; memPrimera = null; memBloqueo = false; memParejas = 0;
-  const emojis = ['🍫','🌸','⭐','🍓','🎄','☕','🍰','❤️'];
-  const cartas = mezclar(emojis.concat(emojis));
-  const tablero = document.getElementById('memoria-tablero');
-  tablero.innerHTML = '';
-  document.getElementById('memoria-msg').textContent = 'Toca dos cartas y busca las parejas.';
-  cartas.forEach(function(e) {
-    const b = document.createElement('button');
-    b.className = 'carta-juego'; b.textContent = '❓'; b.dataset.emoji = e;
-    b.onclick = function() {
-      if (memBloqueo || b.classList.contains('volteada')) return;
-      b.textContent = e; b.classList.add('volteada');
-      if (!memPrimera) { memPrimera = b; return; }
-      if (memPrimera.dataset.emoji === e) {
-        memPrimera.classList.add('hecha'); b.classList.add('hecha');
-        memPrimera = null; memParejas++;
-        document.getElementById('memoria-msg').textContent = memParejas === 8
-          ? '🎉 ¡Todas las parejas! Qué memoria, abuela.'
-          : '¡Pareja! Llevas ' + memParejas + ' de 8. 👏';
-        if (memParejas === 8) confeti();
-      } else {
-        memBloqueo = true;
-        const primera = memPrimera; memPrimera = null;
-        setTimeout(function() {
-          primera.textContent = '❓'; primera.classList.remove('volteada');
-          b.textContent = '❓'; b.classList.remove('volteada');
-          memBloqueo = false;
-        }, 900);
-      }
-    };
-    tablero.appendChild(b);
-  });
-}
-
-// Adivina la palabra
-const PALABRAS = [
-  ['BOMBON','Lo que hay dentro de tu caja, 42 nada menos'],
-  ['ABUELA','La mejor persona del mundo, tú'],
-  ['NAVIDAD','La época de esta caja de bombones'],
-  ['CHOCOLATE','Dulce, marrón y riquísimo'],
-  ['FAMILIA','Lo más importante, y tú eres el centro'],
-  ['CARIÑO','Lo que siento por ti, a montones'],
-  ['CROQUETAS','Las tuyas son las mejores, sin discusión'],
-  ['REYES','Vienen el 6 de enero en camello'],
-  ['DOMINGO','Día de comida rica en tu casa'],
-  ['ABRAZO','Lo que te mando con cada frase'],
-  ['GALICIA','Nuestra tierra, verde y bonita'],
-  ['ESTRELLA','Brilla en el cielo y en el árbol']
+   'Hola, abuela:\n\nEsta es la carta más corta de todas.\n\nGracias por todo. Hoy, mañana y siempre.\n\nNada más. Y nada menos.']
 ];
 let palabraIniciada = false, palabraActual = '', palabraVista = [], palabraFallos = 0, ultimaPalabra = -1;
 function iniciarPalabra() {
