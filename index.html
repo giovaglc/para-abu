@@ -134,6 +134,17 @@
     </details>
   </div>
 
+
+  <!-- MISTERIO -->
+  <h2>🕵️ ¿Quién te ha traído esto?</h2>
+  <p class="sub">Papá Noel no ha trabajado solo… Alguien le ha ayudado a preparar tu sorpresa.
+  Come bombones para desbloquear pistas y descubre quién ha sido.</p>
+  <div class="card">
+    <div class="coleccion" id="pistas"></div>
+    <p class="mensaje" id="misterio-msg">Cuando tengas pistas suficientes, haz tu apuesta:</p>
+    <div id="misterio-opciones"></div>
+  </div>
+
   <!-- FRASE DEL DIA -->
   <h2>☀️ Tu frase de hoy</h2>
   <p class="sub">Cada día que entres te espera una frase nueva.</p>
@@ -157,7 +168,7 @@
   <!-- FOTOS -->
   <h2>📸 Nuestras fotos</h2>
   <div class="photo-grid" id="fotos">
-    <!-- FOTOS: aquí van las fotos cuando Giovaa las pase -->
+    <!-- FOTOS: aquí van las fotos -->
     <p class="soon">Las fotos llegan muy pronto… y esta página se actualiza sola, sin hacer nada. Vuelve a entrar y aparecerán. ❤️</p>
   </div>
 
@@ -197,7 +208,7 @@
   </div>
 
   <footer>
-    Hecho con cariño, para la mejor abuela del mundo 🎄<br>
+    Hecho con cariño por Papá Noel, para la mejor abuela del mundo 🎄<br>
     Vuelve cuando quieras: siempre habrá algo esperándote.
   </footer>
 </div>
@@ -305,8 +316,60 @@ document.getElementById('btn-bombon').addEventListener('click', function() {
   comidos++;
   localStorage.setItem('abuela-bombones', String(comidos));
   pintarBombones(true);
+  pintarMisterio();
 });
 pintarBombones(false);
+
+
+// ---------- Misterio: quién ayudó a Papá Noel ----------
+const PISTAS = [
+  [1, 'Primera pista: quien ayudó a Papá Noel te conoce muy, muy bien.'],
+  [7, 'Segunda pista: sabe que te encanta el chocolate. Por eso la caja es de bombones.'],
+  [14, 'Tercera pista: vive cerca de ti, no en el Polo Norte.'],
+  [21, 'Cuarta pista: ha comido muchas veces en tu casa… y siempre repite.'],
+  [28, 'Quinta pista: te quiere con locura, aunque a veces no te lo diga lo suficiente.'],
+  [35, 'Sexta pista: es de tu familia. De la más cercana.'],
+  [42, 'Última pista: te llama «abuela»… porque eres la suya. ❤️']
+];
+function pintarMisterio() {
+  const cont = document.getElementById('pistas');
+  const desbloqueadas = PISTAS.filter(p => comidos >= p[0]);
+  cont.innerHTML = desbloqueadas.length === 0
+    ? '<p>🔒 La primera pista se desbloquea con tu primer bombón.</p>'
+    : desbloqueadas.map(p => '<p>🔎 ' + p[1] + '</p>').join('') +
+      (desbloqueadas.length < PISTAS.length
+        ? '<p>🔒 Siguiente pista al llegar a ' + PISTAS[desbloqueadas.length][0] + ' bombones.</p>' : '');
+  const ops = document.getElementById('misterio-opciones');
+  if (ops.childElementCount === 0) {
+    const opciones = [
+      ['🎅 Papá Noel, él solo', false],
+      ['🦌 Un reno despistado', false],
+      ['❤️ Tu nieto, con ayuda de Papá Noel', true],
+      ['🧝 Un duende de la Navidad', false]
+    ];
+    opciones.forEach(function(op) {
+      const b = document.createElement('button');
+      b.className = 'opcion'; b.textContent = op[0];
+      b.onclick = function() {
+        const msg = document.getElementById('misterio-msg');
+        if (comidos < 14) {
+          msg.textContent = 'Todavía es pronto para adivinar… come unos bombones más y junta pistas. 🍫';
+          return;
+        }
+        if (op[1]) {
+          b.classList.add('bien');
+          msg.innerHTML = '🎉 ¡Exacto, abuela! Era tu nieto, que le pidió ayuda a Papá Noel porque te quiere muchísimo. Pero shhh… que siga siendo nuestro secreto. 🤫❤️';
+          confeti();
+        } else {
+          b.classList.add('mal');
+          msg.textContent = 'Casi… pero no. Sigue comiendo bombones y juntando pistas. 😉';
+        }
+      };
+      ops.appendChild(b);
+    });
+  }
+}
+pintarMisterio();
 
 // ---------- Frase del día ----------
 const FRASES_DIA = [
@@ -321,7 +384,7 @@ const FRASES_DIA = [
   'Tu sonrisa arregla días enteros. Úsala hoy también.',
   'Que hoy no te falte de nada: ni salud, ni cariño, ni un dulce.',
   'Hoy, como ayer y como mañana: te quiero.',
-  'Pase lo que pase hoy, recuerda que tienes un nieto que te adora.',
+  'Pase lo que pase hoy, recuerda que hay alguien que te adora.',
   'Hoy es un día estupendo para no hacer nada y disfrutarlo.',
   'Que la vida te devuelva hoy un poquito de todo lo que das.',
   'Abuela, eres de esas personas que hacen el mundo más bonito.',
@@ -352,7 +415,7 @@ const FRASES_DIA = [
 // ---------- Calendario 24 dic - 6 ene ----------
 const CALENDARIO = [
   ['2026-12-24','🎄','Nochebuena','¡Feliz Nochebuena, abuela! Hoy la caja se abre y empieza la magia. Te quiero.'],
-  ['2026-12-25','🎅','Navidad','¡Feliz Navidad! Papá Noel te ha traído bombones… y un nieto que te adora.'],
+  ['2026-12-25','🎅','Navidad','¡Feliz Navidad! Papá Noel te ha traído bombones… y un montón de cariño escondido.'],
   ['2026-12-26','⭐','26 dic','Hoy toca descansar y comer sobras ricas. Y un bombón, que para eso están.'],
   ['2026-12-27','🕯️','27 dic','Una velita encendida por todos los que queremos y ya no están. Siempre con nosotros.'],
   ['2026-12-28','😄','28 dic','Día de los Inocentes: hoy no te creas nada… excepto que te quiero, eso es verdad.'],
@@ -398,7 +461,7 @@ const CARTAS = [
   ['🙏 Carta de gracias',
    'Abuela:\n\nGracias. Por las comidas, por los consejos, por preocuparte siempre, por estar en todo momento importante de mi vida.\n\nA veces no te lo digo lo suficiente, así que te lo dejo escrito aquí, para que lo leas cuando quieras: gracias por ser como eres.\n\nTodo lo bueno que tengo, en parte, viene de ti.'],
   ['🌧️ Para un día triste',
-   'Hola, abuela:\n\nSi estás leyendo esta carta, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nQuiero que sepas que no estás sola. Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y tienes un nieto que te quiere con locura y que está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
+   'Hola, abuela:\n\nSi estás leyendo esta carta, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nQuiero que sepas que no estás sola. Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y tienes a alguien que te quiere con locura y que está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
   ['☀️ Para un día bonito',
    '¡Hola, abuela!\n\nSi hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría es contagiosa y me encanta verte así.\n\nGuarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así, que verte feliz es de mis cosas favoritas.'],
   ['🏠 Carta de los recuerdos',
@@ -413,7 +476,7 @@ const CARTAS = [
     div.className = 'sobre';
     div.innerHTML = '<div class="titulo">' + c[0] + '</div><div class="toca">Tócame para abrirme ✉️</div>' +
       '<div class="carta-texto">' + c[1].split('\n\n').map(p => '<p style="margin-bottom:14px">' + p + '</p>').join('') +
-      '<p class="firma">— Tu nieto, Giovaa ❤️</p></div>';
+      '<p class="firma">— Papá Noel 🎅</p></div>';
     div.onclick = function() { div.classList.toggle('abierto'); };
     cont.appendChild(div);
   });
