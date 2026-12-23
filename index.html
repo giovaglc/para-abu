@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi abuela ❤️</title>
+<title>Para mi abuela 🎅</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
@@ -113,7 +113,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="heart">❤️</div>
+  <div class="heart">🎅</div>
   <h1>Para mi abuela</h1>
   <p class="saludo" id="saludo">Si estás leyendo esto es porque abriste la caja de bombones y encontraste la sorpresa.</p>
   <p class="racha" id="racha"></p>
@@ -135,14 +135,17 @@
   </div>
 
 
-  <!-- MISTERIO -->
-  <h2>🕵️ ¿Quién te ha traído esto?</h2>
-  <p class="sub">Papá Noel no ha trabajado solo… Alguien le ha ayudado a preparar tu sorpresa.
-  Come bombones para desbloquear pistas y descubre quién ha sido.</p>
+  <!-- PISTA DEL DIA -->
+  <h2>🔎 La pista de hoy</h2>
+  <p class="sub">Papá Noel no preparó tu sorpresa solo. Alguien le ayudó…
+  Cada día aparece <b>una sola pista nueva</b>. A ver si descubres quién ha sido.</p>
   <div class="card">
-    <div class="coleccion" id="pistas"></div>
-    <p class="mensaje" id="misterio-msg">Cuando tengas pistas suficientes, haz tu apuesta:</p>
-    <div id="misterio-opciones"></div>
+    <p class="frase" id="pista-hoy"></p>
+    <p class="frase-num" id="pista-num"></p>
+    <details class="coleccion-box">
+      <summary>🔎 Pistas anteriores</summary>
+      <div class="coleccion" id="pistas-anteriores"></div>
+    </details>
   </div>
 
   <!-- FRASE DEL DIA -->
@@ -169,7 +172,7 @@
   <h2>📸 Nuestras fotos</h2>
   <div class="photo-grid" id="fotos">
     <!-- FOTOS: aquí van las fotos -->
-    <p class="soon">Las fotos llegan muy pronto… y esta página se actualiza sola, sin hacer nada. Vuelve a entrar y aparecerán. ❤️</p>
+    <p class="soon">Las fotos llegan muy pronto… y esta página se actualiza sola, sin hacer nada. Vuelve a entrar y aparecerán. 🎅</p>
   </div>
 
   <!-- JUEGOS -->
@@ -208,7 +211,7 @@
   </div>
 
   <footer>
-    Hecho con cariño por Papá Noel, para la mejor abuela del mundo 🎄<br>
+    Hecho por Papá Noel, para una abuela que se ha portado muy bien este año 🎄<br>
     Vuelve cuando quieras: siempre habrá algo esperándote.
   </footer>
 </div>
@@ -217,7 +220,7 @@
 // ---------- Utilidades ----------
 function hoy() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function confeti() {
-  const emojis = ['❤️','🍫','⭐','🎄','💌','🌸'];
+  const emojis = ['🎅','🍫','⭐','🎄','💌','🌸'];
   for (let i = 0; i < 26; i++) {
     const s = document.createElement('span');
     s.className = 'confeti';
@@ -233,59 +236,59 @@ function confeti() {
 (function() {
   const h = new Date().getHours();
   const saludo = h < 7 ? 'Buenas noches, abuela 🌙' : h < 13 ? 'Buenos días, abuela ☀️' : h < 21 ? 'Buenas tardes, abuela 🌸' : 'Buenas noches, abuela 🌙';
-  document.getElementById('saludo').innerHTML = saludo + '<br>Esta página es para ti, para que la abras cuando quieras y te acuerdes de lo mucho que te quiero.';
+  document.getElementById('saludo').innerHTML = saludo + '<br>Soy Papá Noel. Esta página es para ti: entra cuando quieras, que cada día hay algo nuevo.';
   let visitas = [];
   try { visitas = JSON.parse(localStorage.getItem('abuela-visitas') || '[]'); } catch(e) {}
   if (!visitas.includes(hoy())) { visitas.push(hoy()); localStorage.setItem('abuela-visitas', JSON.stringify(visitas)); }
   document.getElementById('racha').textContent = visitas.length === 1
-    ? 'Es tu primera visita. Qué ilusión. ❤️'
-    : 'Ya has venido ' + visitas.length + ' días a verme por aquí. ❤️';
+    ? 'Es tu primera visita. Papá Noel toma nota. 🎅'
+    : 'Ya has venido ' + visitas.length + ' días por aquí. Papá Noel lleva la cuenta. 🎅';
 })();
 
 // ---------- 42 frases, una por bombón ----------
 const FRASES = [
-  'Este primer bombón es por abrir la caja… y por todo lo que viene dentro de ella: mi cariño.',
+  'Primer bombón desbloqueado. Papá Noel confirma: te has portado bien este año.',
   'Dicen que el chocolate endulza la vida. Tú ya la endulzabas sin chocolate.',
-  'Si cada bombón fuera un abrazo, hoy te debo 42. Los voy pagando poco a poco.',
-  'Abuela: la única persona capaz de arreglar un mal día con solo decir «ven, come algo».',
+  'Este bombón viene con certificado oficial del Polo Norte: buen comportamiento.',
+  'Abuela: la única capaz de arreglar un mal día con un «ven, come algo».',
   'Este bombón sabe a domingo en tu casa.',
-  'Gracias por cada comida que me has hecho sin que te la pidiera.',
-  'Tu casa es el sitio donde siempre huele bien y siempre hay sitio para uno más.',
+  'Gracias por cada comida que has hecho sin que nadie te la pidiera.',
+  'En tu casa siempre huele bien y siempre hay sitio para uno más.',
   'Si la paciencia tuviera nombre, se llamaría como tú.',
-  'Este es por todas las historias que me has contado. Algún día las contaré yo.',
-  'Nadie hace las cosas como tú. Ni las croquetas, ni los abrazos.',
-  'Bombón número 10: ya llevas diez sonrisas mías guardadas.',
-  'Cuando era pequeño pensaba que las abuelas eran mágicas. De mayor he confirmado que sí.',
-  'Este bombón es para que te acuerdes de que pienso en ti más de lo que te digo.',
-  'Tu risa es de mis sonidos favoritos del mundo.',
-  'Gracias por preocuparte siempre, incluso cuando te digo que estoy bien.',
+  'Este es por todas las historias que has contado. Que no se pierdan nunca.',
+  'Nadie hace las cosas como tú. Ni las croquetas, ni nada.',
+  'Bombón número 10. Papá Noel está impresionado con tu ritmo.',
+  'De pequeña la gente cree que las abuelas son mágicas. De mayor se confirma.',
+  'Este bombón es un recordatorio: alguien se acuerda de ti más de lo que dice.',
+  'Tu risa se oye hasta en el Polo Norte. Y eso que está lejos.',
+  'Gracias por preocuparte siempre, incluso cuando te dicen que todo va bien.',
   'Este sabe a Navidad, a familia y a estar todos juntos.',
-  'Si pudiera, te regalaría tiempo. Como no puedo, te regalo bombones y visitas.',
-  'Eres la raíz de esta familia, abuela. Todo lo bueno viene de ti.',
-  'Este bombón lleva un «te quiero» escondido. Bueno, ya no está escondido.',
-  'Mitad de caja casi… y mi cariño ni se ha empezado a gastar.',
-  'Bombón 21: justo la mitad. Como tú en mi vida: en el centro de todo.',
-  'Gracias por enseñarme que lo importante no se compra: se cocina, se abraza y se comparte.',
-  'Este es por las veces que me has defendido sin saber ni de qué.',
-  'Tu «¿has comido?» vale más que mil «te quiero». Aunque también te quiero.',
-  'Si los bombones engordan, que sea de felicidad.',
-  'Este bombón es un recordatorio: llámame cuando quieras, para lo que sea.',
-  'Abuela, contigo aprendí que querer bien es querer despacio y siempre.',
+  'Papá Noel reparte juguetes. A ti te tocó caja de bombones con sorpresa. Buen cambio.',
+  'Eres la raíz de esta familia. Todo lo bueno viene de ti.',
+  'Este bombón llevaba un mensaje escondido. Era este. Ya no está escondido.',
+  'Casi mitad de caja. A este ritmo llegas a Reyes con la caja vacía.',
+  'Bombón 21: justo la mitad. Ni un bombón de desperdicio, muy bien.',
+  'Gracias por enseñar que lo importante se cocina, se comparte y se repite.',
+  'Este es por las veces que has defendido a los tuyos sin saber ni de qué.',
+  'Tu «¿has comido?» es patrimonio de la familia. Que conste en acta.',
+  'Si los bombones engordan, que sea de felicidad. Palabra de Papá Noel.',
+  'Este bombón trae un aviso: llama cuando quieras, para lo que sea.',
+  'Contigo se aprende que las cosas bien hechas se hacen despacio.',
   'Este sabe a las tardes de antes, cuando no había prisa para nada.',
-  'Gracias por guardarme siempre un hueco en tu mesa y en tu vida.',
-  'Bombón 30: treinta razones ya, y me quedan miles.',
-  'Eres mi persona favorita para contarle las cosas buenas. Y las malas también.',
+  'Gracias por guardar siempre un hueco en tu mesa.',
+  'Bombón 30. Treinta ya. Los renos apuestan a que terminas la caja antes de Reyes.',
+  'Eres la persona a la que se le cuentan las cosas buenas. Y las malas también.',
   'Este bombón es por tu fuerza. Has podido con todo, siempre.',
-  'Si algún día estoy lejos, esta página seguirá aquí, como yo.',
-  'Tu cariño es de esos que no se acaban nunca, como esta caja debería ser.',
-  'Este es por hacerme sentir en casa estemos donde estemos.',
-  'Quedan pocos bombones, pero frases para ti tengo infinitas.',
-  'Gracias por ser mi abuela. No cambiaría eso por nada del mundo.',
-  'Este bombón lleva dentro un plan: vernos pronto y comer algo rico juntos.',
+  'Aunque Papá Noel viva lejos, esta página se queda aquí contigo.',
+  'Lo tuyo no se acaba nunca, como esta caja debería ser.',
+  'Este es por hacer que tu casa sea casa para todos.',
+  'Quedan pocos bombones, pero frases para ti hay de sobra.',
+  'Gracias por ser como eres. No se cambia ni una coma.',
+  'Este bombón lleva un plan escondido: verse pronto y comer algo rico.',
   'Abuela, eres un tesoro. Y los tesoros se cuidan.',
-  'Bombón 40: casi al final de la caja, nunca al final de mi cariño.',
-  'El penúltimo… guárdate el último para un día especial. O cómetelo hoy, que hoy ya es especial porque estás tú.',
-  'Último bombón. La caja se acaba, pero esto no: vuelve a esta página cuando quieras, que yo siempre estaré aquí. Te quiero, abuela. ❤️'
+  'Bombón 40: casi al final de la caja.',
+  'El penúltimo. Guárdate el último para un día especial, o cómetelo hoy. Hoy también vale.',
+  'Último bombón. La caja se acaba, pero esta página no: vuelve cuando quieras, que Papá Noel siempre deja algo nuevo. 🎅'
 ];
 let comidos = 0;
 try { comidos = parseInt(localStorage.getItem('abuela-bombones') || '0', 10) || 0; } catch(e) {}
@@ -316,94 +319,80 @@ document.getElementById('btn-bombon').addEventListener('click', function() {
   comidos++;
   localStorage.setItem('abuela-bombones', String(comidos));
   pintarBombones(true);
-  pintarMisterio();
 });
 pintarBombones(false);
 
 
-// ---------- Misterio: quién ayudó a Papá Noel ----------
+
+// ---------- Una pista por día ----------
 const PISTAS = [
-  [1, 'Primera pista: quien ayudó a Papá Noel te conoce muy, muy bien.'],
-  [7, 'Segunda pista: sabe que te encanta el chocolate. Por eso la caja es de bombones.'],
-  [14, 'Tercera pista: vive cerca de ti, no en el Polo Norte.'],
-  [21, 'Cuarta pista: ha comido muchas veces en tu casa… y siempre repite.'],
-  [28, 'Quinta pista: te quiere con locura, aunque a veces no te lo diga lo suficiente.'],
-  [35, 'Sexta pista: es de tu familia. De la más cercana.'],
-  [42, 'Última pista: te llama «abuela»… porque eres la suya. ❤️']
+  'Primera pista: quien ayudó a Papá Noel te conoce muy, muy bien.',
+  'Segunda pista: sabe que te encanta el chocolate. Por eso la caja es de bombones.',
+  'Tercera pista: vive cerca de ti, no en el Polo Norte.',
+  'Cuarta pista: ha comido muchas veces en tu casa… y siempre repite.',
+  'Quinta pista: se acuerda de ti más de lo que dice en voz alta.',
+  'Sexta pista: es de tu familia. De la más cercana.',
+  'Séptima pista: sabe cómo te gusta que te traten: sin tonterías.',
+  'Octava pista: le debe mucho a tus comidas. Y a tus consejos.',
+  'Novena pista: si le preguntas, dirá que él no ha sido. Pero ha sido.',
+  'Última pista: te llama «abuela»… porque eres la suya. 🎅'
 ];
-function pintarMisterio() {
-  const cont = document.getElementById('pistas');
-  const desbloqueadas = PISTAS.filter(p => comidos >= p[0]);
-  cont.innerHTML = desbloqueadas.length === 0
-    ? '<p>🔒 La primera pista se desbloquea con tu primer bombón.</p>'
-    : desbloqueadas.map(p => '<p>🔎 ' + p[1] + '</p>').join('') +
-      (desbloqueadas.length < PISTAS.length
-        ? '<p>🔒 Siguiente pista al llegar a ' + PISTAS[desbloqueadas.length][0] + ' bombones.</p>' : '');
-  const ops = document.getElementById('misterio-opciones');
-  if (ops.childElementCount === 0) {
-    const opciones = [
-      ['🎅 Papá Noel, él solo', false],
-      ['🦌 Un reno despistado', false],
-      ['❤️ Tu nieto, con ayuda de Papá Noel', true],
-      ['🧝 Un duende de la Navidad', false]
-    ];
-    opciones.forEach(function(op) {
-      const b = document.createElement('button');
-      b.className = 'opcion'; b.textContent = op[0];
-      b.onclick = function() {
-        const msg = document.getElementById('misterio-msg');
-        if (comidos < 14) {
-          msg.textContent = 'Todavía es pronto para adivinar… come unos bombones más y junta pistas. 🍫';
-          return;
-        }
-        if (op[1]) {
-          b.classList.add('bien');
-          msg.innerHTML = '🎉 ¡Exacto, abuela! Era tu nieto, que le pidió ayuda a Papá Noel porque te quiere muchísimo. Pero shhh… que siga siendo nuestro secreto. 🤫❤️';
-          confeti();
-        } else {
-          b.classList.add('mal');
-          msg.textContent = 'Casi… pero no. Sigue comiendo bombones y juntando pistas. 😉';
-        }
-      };
-      ops.appendChild(b);
-    });
+(function() {
+  const inicio = new Date(2026, 11, 25); // 25 dic 2026, primera pista
+  const ahora = new Date(); ahora.setHours(0,0,0,0);
+  const dias = Math.floor((ahora - inicio) / 86400000);
+  const hoyEl = document.getElementById('pista-hoy');
+  const numEl = document.getElementById('pista-num');
+  const antEl = document.getElementById('pistas-anteriores');
+  if (dias < 0) {
+    hoyEl.textContent = 'La primera pista llega el día de Navidad. 🎄';
+    numEl.textContent = 'Vuelve mañana, abuela.';
+    antEl.innerHTML = '<p>Todavía no hay pistas. Paciencia…</p>';
+  } else {
+    const idx = Math.min(dias, PISTAS.length - 1);
+    hoyEl.textContent = '«' + PISTAS[idx] + '»';
+    numEl.textContent = dias >= PISTAS.length
+      ? 'Ya tienes todas las pistas. ¿Ya sabes quién ha sido? 🎅'
+      : 'Pista ' + (idx + 1) + ' de ' + PISTAS.length + '. Mañana, una nueva.';
+    antEl.innerHTML = idx === 0
+      ? '<p>Esta es la primera. Mañana habrá otra.</p>'
+      : PISTAS.slice(0, idx).map((p, i) => '<p><b>' + (i+1) + '.</b> ' + p + '</p>').join('');
   }
-}
-pintarMisterio();
+})();
 
 // ---------- Frase del día ----------
 const FRASES_DIA = [
   'Hoy es un buen día para sonreír sin motivo. Empieza tú, que se te da bien.',
   'Que hoy te pase algo bonito, aunque sea pequeñito.',
-  'Abuela, hoy también eres la mejor. Por si se te olvidaba.',
-  'Un día más para quererte. Y van… todos.',
+  'Papá Noel lo confirma otro día más: te has portado bien.',
+  'Un día más en la lista de los buenos. La tuya, claro.',
   'Hoy toca cuidarte tú un poquito. Te lo has ganado.',
   'Que el café te sepa rico y el día te trate bien.',
-  'Si hoy ves una mariposa, es que alguien piensa en ti. Soy yo.',
+  'Si hoy ves un reno, es que Papá Noel anda cerca. Saluda.',
   'Hoy es perfecto para llamar a quien quieras y charlar un rato.',
   'Tu sonrisa arregla días enteros. Úsala hoy también.',
-  'Que hoy no te falte de nada: ni salud, ni cariño, ni un dulce.',
-  'Hoy, como ayer y como mañana: te quiero.',
-  'Pase lo que pase hoy, recuerda que hay alguien que te adora.',
+  'Que hoy no te falte de nada: ni salud, ni compañía, ni un dulce.',
+  'Hoy, como ayer y como mañana: a seguir así de bien.',
+  'Pase lo que pase hoy, hay quien piensa en ti. Papá Noel lo sabe.',
   'Hoy es un día estupendo para no hacer nada y disfrutarlo.',
   'Que la vida te devuelva hoy un poquito de todo lo que das.',
-  'Abuela, eres de esas personas que hacen el mundo más bonito.',
-  'Hoy también hay una frase para ti. Y mañana otra. Y así siempre.',
+  'Eres de esas personas que hacen el mundo más bonito.',
+  'Hoy también hay frase. Y mañana otra. Y así siempre.',
   'Que tengas un día tranquilo, de esos que te gustan.',
-  'Si hoy te cansas, descansa. Yo te mando fuerzas desde aquí.',
-  'Hoy brilla el sol un poco más porque estás tú.',
+  'Si hoy te cansas, descansa. Órdenes del Polo Norte.',
+  'Hoy brilla el sol un poco más. Será por ti.',
   'Gracias por existir, abuela. Hoy y todos los días.',
   'Que hoy te rías al menos tres veces. Es la tarea del día.',
-  'Un abrazo fuerte para hoy, de los que duran.',
+  'Un saludo fuerte para hoy, de parte de Papá Noel.',
   'Hoy es buen día para recordar cosas bonitas. Tienes muchas.',
-  'Que no se te olvide: eres muy querida.',
-  'Hoy, mañana y siempre: mi abuela, la mejor.',
+  'Que no se te olvide: eres muy importante para tu familia.',
+  'Hoy, mañana y siempre: una abuela como pocas.',
   'Que el día te traiga una buena noticia.',
   'Si hoy llueve, que sea solo fuera. Dentro, calorcito.',
-  'Abuela, tu cariño es mi sitio favorito.',
-  'Hoy toca ser feliz un rato. Empieza ahora.',
+  'Tu casa es el sitio favorito de más de uno.',
+  'Hoy toca estar a gusto un rato. Empieza ahora.',
   'Que tengas un día tan bonito como tú haces los de los demás.',
-  'Esta frase es de hoy, pero el cariño es de siempre.'
+  'Esta frase es de hoy, pero el respeto es de siempre.'
 ];
 (function() {
   const ahora = new Date();
@@ -414,11 +403,11 @@ const FRASES_DIA = [
 
 // ---------- Calendario 24 dic - 6 ene ----------
 const CALENDARIO = [
-  ['2026-12-24','🎄','Nochebuena','¡Feliz Nochebuena, abuela! Hoy la caja se abre y empieza la magia. Te quiero.'],
-  ['2026-12-25','🎅','Navidad','¡Feliz Navidad! Papá Noel te ha traído bombones… y un montón de cariño escondido.'],
+  ['2026-12-24','🎄','Nochebuena','¡Feliz Nochebuena, abuela! Hoy la caja se abre y empieza la sorpresa.'],
+  ['2026-12-25','🎅','Navidad','¡Feliz Navidad! Papá Noel te ha traído bombones… y algo más escondido en esta página.'],
   ['2026-12-26','⭐','26 dic','Hoy toca descansar y comer sobras ricas. Y un bombón, que para eso están.'],
   ['2026-12-27','🕯️','27 dic','Una velita encendida por todos los que queremos y ya no están. Siempre con nosotros.'],
-  ['2026-12-28','😄','28 dic','Día de los Inocentes: hoy no te creas nada… excepto que te quiero, eso es verdad.'],
+  ['2026-12-28','😄','28 dic','Día de los Inocentes: hoy no te creas nada… excepto que te has portado bien, eso es verdad.'],
   ['2026-12-29','🍫','29 dic','Reto de hoy: cómete un bombón despacito, saboreándolo. Te lo mereces.'],
   ['2026-12-30','💌','30 dic','Hoy abre una de las cartas de abajo, la que más te apetezca.'],
   ['2026-12-31','🥂','Fin de año','¡Feliz fin de año, abuela! Brindo por ti y por muchos años más juntos.'],
@@ -457,17 +446,49 @@ const CALENDARIO = [
 // ---------- Cartas ----------
 const CARTAS = [
   ['🎄 Carta de Navidad',
-   'Querida abuela:\n\nEsta Navidad quería regalarte algo más que bombones. Quería regalarte un sitio al que puedas venir cuando quieras, a cualquier hora, y encontrarme un poquito.\n\nAquí tienes frases, cartas y juegos, pero sobre todo tienes esto: mi cariño, guardado para que no se gaste nunca.\n\nFeliz Navidad, abuela. Te quiero muchísimo.'],
+   'Hola, abuela:
+
+Soy Papá Noel. Esta Navidad, además de la caja de bombones, te dejo esta página. Entra cuando quieras: hay frases, un calendario, cartas y juegos para entretenerte.
+
+Te has portado muy bien este año, como siempre. Sigue así.
+
+Feliz Navidad.'],
   ['🙏 Carta de gracias',
-   'Abuela:\n\nGracias. Por las comidas, por los consejos, por preocuparte siempre, por estar en todo momento importante de mi vida.\n\nA veces no te lo digo lo suficiente, así que te lo dejo escrito aquí, para que lo leas cuando quieras: gracias por ser como eres.\n\nTodo lo bueno que tengo, en parte, viene de ti.'],
+   'Hola, abuela:
+
+Esta carta es de parte de alguien que me pidió que te diera las gracias. Por las comidas, por los consejos, por preocuparte siempre y por estar en todo momento importante.
+
+No siempre te lo dicen, así que queda escrito aquí: gracias por ser como eres.'],
   ['🌧️ Para un día triste',
-   'Hola, abuela:\n\nSi estás leyendo esta carta, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nQuiero que sepas que no estás sola. Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y tienes a alguien que te quiere con locura y que está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
+   'Hola, abuela:
+
+Si estás leyendo esto, igual hoy no es un buen día. No pasa nada, todos tenemos días así.
+
+Piensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y no estás sola, hay quien está a una llamada de distancia.
+
+Descansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
   ['☀️ Para un día bonito',
-   '¡Hola, abuela!\n\nSi hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría es contagiosa y me encanta verte así.\n\nGuarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así, que verte feliz es de mis cosas favoritas.'],
+   '¡Hola, abuela!
+
+Si hoy estás contenta, esta carta es para celebrarlo contigo. Tu alegría se contagia.
+
+Guarda este día en la memoria, de esos que luego se recuerdan sonriendo. Y sigue así.'],
   ['🏠 Carta de los recuerdos',
-   'Abuela:\n\nA veces pienso en todos los recuerdos que tengo contigo y se me llena el corazón. Tu casa, tus comidas, tus historias, tu manera de cuidarnos a todos.\n\nEsos recuerdos son un tesoro que voy a guardar toda la vida. Y todavía nos quedan muchos por crear.\n\nGracias por cada uno de ellos.'],
-  ['❤️ La carta más importante',
-   'Abuela:\n\nEsta es la carta más corta y la más importante de todas.\n\nTe quiero. Hoy, mañana y siempre.\n\nNada más. Y nada menos.']
+   'Hola, abuela:
+
+Hay quien guarda recuerdos contigo como un tesoro: tu casa, tus comidas, tus historias, tu manera de cuidar a todos.
+
+Esos recuerdos valen mucho. Y todavía quedan muchos por crear.
+
+Gracias por cada uno de ellos.'],
+  ['🎅 La última carta',
+   'Hola, abuela:
+
+Esta es la carta más corta de todas.
+
+Gracias por todo. Hoy, mañana y siempre.
+
+Nada más. Y nada menos.']
 ];
 (function() {
   const cont = document.getElementById('cartas');
