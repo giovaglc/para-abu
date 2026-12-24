@@ -335,15 +335,15 @@ const PISTAS = [
   'Papá Noel te desea una feliz Nochevieja y un año nuevo lleno de salud y bombones. 🎅'
 ];
 (function() {
-  const inicio = new Date(2026, 11, 25); // 25 dic 2026, primera pista
-  const ahora = new Date(); ahora.setHours(0,0,0,0);
+  const inicio = new Date(2026, 11, 25, 9, 0, 0); // 25 dic 2026 a las 9:00 se revela el ayudante
+  const ahora = new Date();
   const dias = Math.floor((ahora - inicio) / 86400000);
   const hoyEl = document.getElementById('pista-hoy');
   const numEl = document.getElementById('pista-num');
   const antEl = document.getElementById('pistas-anteriores');
   if (dias < 0) {
-    hoyEl.textContent = 'El primer mensaje de Papá Noel llega el día de Navidad. 🎄';
-    numEl.textContent = 'Vuelve mañana, abuela.';
+    hoyEl.textContent = 'Papá Noel tiene un mensaje especial para ti. Llega hoy a las 9:00. 🎄';
+    numEl.textContent = 'Vuelve a las 9:00, abuela.';
     antEl.innerHTML = '<p>Todavía no hay mensajes anteriores. Paciencia…</p>';
   } else {
     const idx = Math.min(dias, PISTAS.length - 1);
@@ -352,7 +352,7 @@ const PISTAS = [
       ? 'Ya tienes todos los mensajes de Papá Noel. 🎅'
       : 'Mensaje ' + (idx + 1) + ' de ' + PISTAS.length + '. Mañana, uno nuevo.';
     antEl.innerHTML = idx === 0
-      ? '<p>Esta es la primera. Mañana habrá otra.</p>'
+      ? '<p>Este es el primero. Mañana habrá otro.</p>'
       : PISTAS.slice(0, idx).map((p, i) => '<p><b>' + (i+1) + '.</b> ' + p + '</p>').join('');
   }
 })();
