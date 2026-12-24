@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi abuela 🎅</title>
+<title>Una sorpresa de Papá Noel 🎅</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
@@ -114,7 +114,7 @@
 <body>
 <div class="wrap">
   <div class="heart">🎅</div>
-  <h1>Para mi abuela</h1>
+  <h1>Una sorpresa de Papá Noel</h1>
   <p class="saludo" id="saludo">Si estás leyendo esto es porque abriste la caja de bombones y encontraste la sorpresa.</p>
   <p class="racha" id="racha"></p>
 
@@ -136,14 +136,14 @@
 
 
   <!-- PISTA DEL DIA -->
-  <h2>🔎 La pista de hoy</h2>
-  <p class="sub">Papá Noel no preparó tu sorpresa solo. Alguien le ayudó…
-  Cada día aparece <b>una sola pista nueva</b>. A ver si descubres quién ha sido.</p>
+  <h2>🎅 El mensaje de Papá Noel</h2>
+  <p class="sub">Papá Noel te ha preparado esta sorpresa.
+  Cada día aparece <b>un mensaje nuevo suyo</b> para ti.</p>
   <div class="card">
     <p class="frase" id="pista-hoy"></p>
     <p class="frase-num" id="pista-num"></p>
     <details class="coleccion-box">
-      <summary>🔎 Pistas anteriores</summary>
+      <summary>🎅 Mensajes anteriores</summary>
       <div class="coleccion" id="pistas-anteriores"></div>
     </details>
   </div>
@@ -169,10 +169,10 @@
   <div id="cartas"></div>
 
   <!-- FOTOS -->
-  <h2>📸 Nuestras fotos</h2>
+  <h2>📸 Álbum de fotos</h2>
   <div class="photo-grid" id="fotos">
     <!-- FOTOS: aquí van las fotos -->
-    <p class="soon">Las fotos llegan muy pronto… y esta página se actualiza sola, sin hacer nada. Vuelve a entrar y aparecerán. 🎅</p>
+    <p class="soon"><b>Próximamente.</b> Papá Noel está preparando el álbum de fotos. Vuelve a entrar y aparecerá aquí. 🎅</p>
   </div>
 
   <!-- JUEGOS -->
@@ -326,13 +326,13 @@ pintarBombones(false);
 
 // ---------- Una pista por día ----------
 const PISTAS = [
-  'Primera pista: quien ayudó a Papá Noel te conoce muy, muy bien.',
-  'Segunda pista: sabe que te encanta el chocolate. Por eso la caja es de bombones.',
-  'Tercera pista: vive cerca de ti, no en el Polo Norte.',
-  'Cuarta pista: ha comido muchas veces en tu casa… y siempre repite.',
-  'Quinta pista: es de tu familia. De la más cercana.',
-  'Sexta pista: si le preguntas, dirá que él no ha sido. Pero ha sido.',
-  'Última pista: te llama «abuela»… porque eres la suya. Ya sabes quién ha sido. Feliz Nochevieja. 🎅'
+  'Papá Noel te conoce muy, muy bien. Por eso sabía qué caja traerte.',
+  'Papá Noel sabe que te encanta el chocolate. Por eso la caja es de bombones.',
+  'Desde el Polo Norte, Papá Noel te manda un saludo enorme.',
+  'Papá Noel ha oído que en tu casa se come de maravilla.',
+  'Papá Noel dice que tu familia tiene mucha suerte de tenerte.',
+  'Papá Noel sigue pendiente de ti, aunque ya pasó Navidad.',
+  'Papá Noel te desea una feliz Nochevieja y un año nuevo lleno de salud y bombones. 🎅'
 ];
 (function() {
   const inicio = new Date(2026, 11, 25); // 25 dic 2026, primera pista
@@ -342,15 +342,15 @@ const PISTAS = [
   const numEl = document.getElementById('pista-num');
   const antEl = document.getElementById('pistas-anteriores');
   if (dias < 0) {
-    hoyEl.textContent = 'La primera pista llega el día de Navidad. 🎄';
+    hoyEl.textContent = 'El primer mensaje de Papá Noel llega el día de Navidad. 🎄';
     numEl.textContent = 'Vuelve mañana, abuela.';
-    antEl.innerHTML = '<p>Todavía no hay pistas. Paciencia…</p>';
+    antEl.innerHTML = '<p>Todavía no hay mensajes anteriores. Paciencia…</p>';
   } else {
     const idx = Math.min(dias, PISTAS.length - 1);
     hoyEl.textContent = '«' + PISTAS[idx] + '»';
     numEl.textContent = dias >= PISTAS.length
-      ? 'Ya tienes todas las pistas. ¿Ya sabes quién ha sido? 🎅'
-      : 'Pista ' + (idx + 1) + ' de ' + PISTAS.length + '. Mañana, una nueva.';
+      ? 'Ya tienes todos los mensajes de Papá Noel. 🎅'
+      : 'Mensaje ' + (idx + 1) + ' de ' + PISTAS.length + '. Mañana, uno nuevo.';
     antEl.innerHTML = idx === 0
       ? '<p>Esta es la primera. Mañana habrá otra.</p>'
       : PISTAS.slice(0, idx).map((p, i) => '<p><b>' + (i+1) + '.</b> ' + p + '</p>').join('');
@@ -407,7 +407,7 @@ const CALENDARIO = [
   ['2026-12-28','😄','28 dic','Día de los Inocentes: hoy no te creas nada… excepto que te has portado bien, eso es verdad.'],
   ['2026-12-29','🍫','29 dic','Reto de hoy: cómete un bombón despacito, saboreándolo. Te lo mereces.'],
   ['2026-12-30','💌','30 dic','Hoy abre una de las cartas de abajo, la que más te apetezca.'],
-  ['2026-12-31','🥂','Fin de año','¡Feliz fin de año, abuela! Brindo por ti y por muchos años más juntos.'],
+  ['2026-12-31','🥂','Fin de año','¡Feliz fin de año, abuela! Papá Noel brinda por ti y por muchos años más.'],
   ['2027-01-01','🎆','Año Nuevo','¡Feliz Año Nuevo! Que este año te traiga salud y muchas alegrías.'],
   ['2027-01-02','🎲','2 ene','Hoy toca jugar un ratito a los juegos de abajo. A ver si ganas.'],
   ['2027-01-03','🌸','3 ene','Un día tranquilo para ti, abuela. Sin prisas, como te gusta.'],
@@ -445,7 +445,7 @@ const CARTAS = [
   ['🎄 Carta de Navidad',
    'Hola, abuela:\n\nSoy Papá Noel. Esta Navidad, además de la caja de bombones, te dejo esta página. Entra cuando quieras: hay frases, un calendario, cartas y juegos para entretenerte.\n\nTe has portado muy bien este año, como siempre. Sigue así.\n\nFeliz Navidad.'],
   ['🙏 Carta de gracias',
-   'Hola, abuela:\n\nEsta carta es de parte de alguien que me pidió que te diera las gracias. Por las comidas, por los consejos, por preocuparte siempre y por estar en todo momento importante.\n\nNo siempre te lo dicen, así que queda escrito aquí: gracias por ser como eres.'],
+   'Hola, abuela:\n\nEn esta carta Papá Noel quiere darte las gracias. Por las comidas, por los consejos, por preocuparte siempre y por estar en todo momento importante.\n\nQueda escrito aquí: gracias por ser como eres.'],
   ['🌧️ Para un día triste',
    'Hola, abuela:\n\nSi estás leyendo esto, igual hoy no es un buen día. No pasa nada, todos tenemos días así.\n\nPiensa en todo lo que has superado en tu vida: eres más fuerte de lo que crees. Y no estás sola, hay quien está a una llamada de distancia.\n\nDescansa, tómate algo calentito… y si te queda algún bombón, hoy es el día.'],
   ['☀️ Para un día bonito',
